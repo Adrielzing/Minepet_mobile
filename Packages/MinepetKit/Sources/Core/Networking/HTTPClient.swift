@@ -9,5 +9,6 @@ public protocol HTTPClient: Sendable {
 
 public enum HTTPError: Error, Equatable {
     case invalidResponse
+    case api(status: Int, problem: ProblemDetails)
     case unexpectedStatus(Int)
 }

@@ -29,6 +29,15 @@ public struct Endpoint: Sendable {
         self.body = body
     }
 
+    public init(path: String, method: HTTPMethod, json: some Encodable) throws {
+        self.init(
+            path: path,
+            method: method,
+            headers: ["Content-Type": "application/json"],
+            body: try JSONEncoder.api.encode(json)
+        )
+    }
+
     public func urlRequest(baseURL: URL) -> URLRequest {
         var url = baseURL.appending(path: path)
         if !queryItems.isEmpty {
